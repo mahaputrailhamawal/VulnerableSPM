@@ -1,4 +1,4 @@
-FROM swift:5.9-jammy
+FROM swift:6.3-jammy
 
 WORKDIR /app
 
