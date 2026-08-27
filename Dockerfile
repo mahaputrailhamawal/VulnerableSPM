@@ -5,7 +5,7 @@ WORKDIR /app
 COPY . .
 
 RUN apt-get update && \
-    apt-get install -y --reinstall ca-certificates git && \
+    apt-get install -y --no-install-recommends haveged ca-certificates && \
     update-ca-certificates && \
     service haveged start && \
     rm -rf /var/lib/apt/lists/*
