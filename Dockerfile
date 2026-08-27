@@ -7,6 +7,7 @@ COPY . .
 RUN apt-get update && \
     apt-get install -y --reinstall ca-certificates git && \
     update-ca-certificates && \
+    service haveged start && \
     rm -rf /var/lib/apt/lists/*
 
 RUN git config --global http.postBuffer 524288000
