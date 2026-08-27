@@ -1,4 +1,4 @@
-FROM swift:6.3-jammy
+FROM swift:6.3.3-bookworm
 
 WORKDIR /app
 
