@@ -12,6 +12,7 @@ RUN apt-get update && \
 
 RUN git config --global http.postBuffer 524288000
 RUN git config --global http.version HTTP/1.1
+RUN git config --global http.sslVersion tlsv1.2
 
 RUN swift package resolve
 
