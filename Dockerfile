@@ -1,13 +1,13 @@
 FROM swift:6.3-jammy
 
-ENV GIT_SSL_NO_VERIFY=true
-
 WORKDIR /app
 
 COPY . .
 
-RUN git config --global http.sslVerify false && \
-    git config --global url."http://github.com/".insteadOf https://github.com/
+# 1. Perbesar buffer Git menjadi 500MB
+RUN git config --global http.postBuffer 524288000
+# 2. Paksa Git menggunakan HTTP/1.1 (menghindari error HTTP/2 multiplexing)
+RUN git config --global http.version HTTP/1.1
 
 RUN swift package resolve
 
