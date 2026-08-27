@@ -4,9 +4,12 @@ WORKDIR /app
 
 COPY . .
 
-# 1. Perbesar buffer Git menjadi 500MB
+RUN apt-get update && \
+    apt-get install -y --reinstall ca-certificates git && \
+    update-ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN git config --global http.postBuffer 524288000
-# 2. Paksa Git menggunakan HTTP/1.1 (menghindari error HTTP/2 multiplexing)
 RUN git config --global http.version HTTP/1.1
 
 RUN swift package resolve
