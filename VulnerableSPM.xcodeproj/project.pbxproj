@@ -7,17 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A48DD4DD617ADB63F8BD81B7 /* Pods_VulnerableSPM.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1A81BAD8C3CF2604294111B /* Pods_VulnerableSPM.framework */; };
 		E3E8A57230384B6F00356D33 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = E3E8A57130384B6F00356D33 /* Alamofire */; };
 		E3E8A57530384BDB00356D33 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = E3E8A57430384BDB00356D33 /* Kingfisher */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4035C2040543CE962075897D /* Pods-VulnerableSPM.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VulnerableSPM.debug.xcconfig"; path = "Target Support Files/Pods-VulnerableSPM/Pods-VulnerableSPM.debug.xcconfig"; sourceTree = "<group>"; };
+		A1A81BAD8C3CF2604294111B /* Pods_VulnerableSPM.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_VulnerableSPM.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B2D388DC3F1AFCE06350E05F /* Pods-VulnerableSPM.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-VulnerableSPM.release.xcconfig"; path = "Target Support Files/Pods-VulnerableSPM/Pods-VulnerableSPM.release.xcconfig"; sourceTree = "<group>"; };
 		E3E8A55C30383F5D00356D33 /* VulnerableSPM.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VulnerableSPM.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E3E8A55E30383F5D00356D33 /* VulnerableSPM */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = VulnerableSPM;
 			sourceTree = "<group>";
 		};
@@ -30,17 +36,30 @@
 			files = (
 				E3E8A57530384BDB00356D33 /* Kingfisher in Frameworks */,
 				E3E8A57230384B6F00356D33 /* Alamofire in Frameworks */,
+				A48DD4DD617ADB63F8BD81B7 /* Pods_VulnerableSPM.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		5E4F7A93B4D72171D3C9586B /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				4035C2040543CE962075897D /* Pods-VulnerableSPM.debug.xcconfig */,
+				B2D388DC3F1AFCE06350E05F /* Pods-VulnerableSPM.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		E3E8A55330383F5D00356D33 = {
 			isa = PBXGroup;
 			children = (
 				E3E8A55E30383F5D00356D33 /* VulnerableSPM */,
 				E3E8A55D30383F5D00356D33 /* Products */,
+				5E4F7A93B4D72171D3C9586B /* Pods */,
+				F067F02937013A5406751DF4 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -52,6 +71,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		F067F02937013A5406751DF4 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A1A81BAD8C3CF2604294111B /* Pods_VulnerableSPM.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -59,9 +86,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E3E8A56730383F6100356D33 /* Build configuration list for PBXNativeTarget "VulnerableSPM" */;
 			buildPhases = (
+				69E1AF6B408357810DD1CE3D /* [CP] Check Pods Manifest.lock */,
 				E3E8A55830383F5D00356D33 /* Sources */,
 				E3E8A55930383F5D00356D33 /* Frameworks */,
 				E3E8A55A30383F5D00356D33 /* Resources */,
+				7882746DBC1048A9B2C18B1A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -126,6 +155,48 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		69E1AF6B408357810DD1CE3D /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-VulnerableSPM-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		7882746DBC1048A9B2C18B1A /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VulnerableSPM/Pods-VulnerableSPM-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-VulnerableSPM/Pods-VulnerableSPM-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-VulnerableSPM/Pods-VulnerableSPM-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		E3E8A55830383F5D00356D33 /* Sources */ = {
@@ -259,6 +330,7 @@
 		};
 		E3E8A56830383F6100356D33 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4035C2040543CE962075897D /* Pods-VulnerableSPM.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -290,6 +362,7 @@
 		};
 		E3E8A56930383F6100356D33 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2D388DC3F1AFCE06350E05F /* Pods-VulnerableSPM.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
